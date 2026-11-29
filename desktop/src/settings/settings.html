@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
-  <title>Cài đặt – ManyZ</title>
+  <title>Cài đặt ManyZ</title>
   <link rel="stylesheet" href="../theme.css" />
   <link rel="stylesheet" href="settings.css" />
 </head>
@@ -75,7 +75,7 @@
           <button data-range="custom">Tuỳ chọn</button>
         </div>
         <div id="customRange" class="custom-range" hidden>
-          <input type="date" id="fromDate" /><span>–</span><input type="date" id="toDate" />
+          <input type="date" id="fromDate" /><span>đến</span><input type="date" id="toDate" />
         </div>
         <select id="accFilter"></select>
         <div class="grow"></div>
@@ -92,8 +92,8 @@
         <div class="kpis">
           <div class="kpi"><span>Tin nhắn nhận được</span><b id="kMsgs">0</b><small id="dMsgs"></small></div>
           <div class="kpi"><span>Khách hàng</span><b id="kCust">0</b><small id="dCust"></small></div>
-          <div class="kpi"><span>AI tự xử lý</span><b id="kAuto">—</b><small id="dAuto"></small></div>
-          <div class="kpi"><span>Phản hồi trung bình</span><b id="kResp">—</b><small id="dResp"></small></div>
+          <div class="kpi"><span>AI tự xử lý</span><b id="kAuto"></b><small id="dAuto"></small></div>
+          <div class="kpi"><span>Phản hồi trung bình</span><b id="kResp"></b><small id="dResp"></small></div>
         </div>
 
         <div class="grid-2 cards-row">
@@ -278,7 +278,7 @@
             </div>
           </div>
           <div class="card-head" id="editorHead">
-            <h3 id="scriptTitle">—</h3>
+            <h3 id="scriptTitle"></h3>
             <span id="saveState" class="save-state"></span>
             <div class="grow"></div>
             <button id="setDefault" class="btn btn-sm btn-light"><svg><use href="#i-star"/></svg>Đặt mặc định</button>

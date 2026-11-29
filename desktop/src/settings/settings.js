@@ -142,7 +142,7 @@ function renderAi() {
     };
   });
   $('#apiKey').value = '';
-  $('#apiKey').placeholder = st.hasKey ? `Đã lưu key ${st.keyMask} — dán key mới nếu muốn thay` : p.keyHint;
+  $('#apiKey').placeholder = st.hasKey ? `Đã lưu key ${st.keyMask}. Dán key mới nếu muốn thay` : p.keyHint;
   $('#model').value = st.model || '';
   $('#model').placeholder = p.defaultModel || 'Nhập hoặc tải danh sách model';
   $('#modelHint').innerHTML =
@@ -233,14 +233,14 @@ async function loadAccounts() {
     .map((a) => {
       const [bg, fg] = tone(a.id);
       return `<tr data-id="${esc(a.id)}">
-      <td><div class="who"><span class="avatar" style="background:${bg};color:${fg}">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : esc(initials(a.name))}</span><div><b>${esc(a.name)}</b>${a.mode !== 'off' && !a.hasScript && settings.requireScript !== false ? '<span class="sub warn-line">Chưa có kịch bản — AI sẽ không trả lời</span>' : ''}</div></div></td>
+      <td><div class="who"><span class="avatar" style="background:${bg};color:${fg}">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : esc(initials(a.name))}</span><div><b>${esc(a.name)}</b>${a.mode !== 'off' && !a.hasScript && settings.requireScript !== false ? '<span class="sub warn-line">Chưa có kịch bản, AI sẽ không trả lời</span>' : ''}</div></div></td>
       <td><select class="mode">
         <option value="off" ${a.mode === 'off' ? 'selected' : ''}>Tắt</option>
-        <option value="suggest" ${a.mode === 'suggest' ? 'selected' : ''}>Gợi ý — tôi tự gửi</option>
+        <option value="suggest" ${a.mode === 'suggest' ? 'selected' : ''}>Gợi ý (tôi tự gửi)</option>
         <option value="auto" ${a.mode === 'auto' ? 'selected' : ''}>Tự động gửi</option>
       </select></td>
       <td><select class="script">
-        <option value="">Mặc định${def ? ` — ${label(def)}` : ''}</option>
+        <option value="">Mặc định${def ? ` (${label(def)})` : ''}</option>
         ${scripts.map((s) => `<option value="${esc(s.id)}" ${a.scriptId === s.id ? 'selected' : ''}>${label(s)}</option>`).join('')}
       </select></td></tr>`;
     })
@@ -377,7 +377,7 @@ $('#newScript').onclick = async () => {
   body.value =
     '# Kịch bản mới\n\n## Vai trò & cách xưng hô\n\n## Sản phẩm & giá\n\n## Giao hàng, thanh toán, đổi trả\n\n## Câu hỏi thường gặp\n\n## Những điều KHÔNG được làm\n';
   dirty = true;
-  setSaveState('Chưa lưu — sửa dòng "# …" đầu tiên để đặt tên', 'dirty');
+  setSaveState('Chưa lưu. Sửa dòng "# …" đầu tiên để đặt tên', 'dirty');
   body.focus();
   body.setSelectionRange(2, 14);
 };
@@ -565,7 +565,7 @@ async function loadLog() {
         <td><div class="time">${esc(t.time)}<br>${esc(t.date)}</div></td>
         <td><b style="color:var(--heading);font-weight:600">${esc(r.contact)}</b><div class="sub">${esc(r.account)}</div></td>
         <td>${esc(r.text)}</td>
-        <td>${esc(r.reply || '—')}</td>
+        <td>${esc(r.reply || '')}</td>
         <td><span class="badge ${cls}">${esc(label)}</span>${r.note ? `<span class="note">${esc(r.note)}</span>` : ''}</td>
       </tr>`;
         })
@@ -601,13 +601,13 @@ document.querySelectorAll('dialog [data-close]').forEach((b) => {
 
 // ---------------------------------------------------------------- Cập nhật
 const UPD_TEXT = {
-  dev: 'Bản đang chạy từ mã nguồn (npm start) – chỉ bản cài đặt mới tự cập nhật.',
+  dev: 'Bản đang chạy từ mã nguồn (npm start). Chỉ bản cài đặt mới tự cập nhật.',
   idle: 'Chưa kiểm tra.',
   checking: 'Đang kiểm tra bản mới…',
   latest: 'Bạn đang dùng bản mới nhất.',
   downloading: 'Đang tải bản mới…',
   ready: 'Đã tải xong bản mới. Khởi động lại để cài.',
-  'available-portable': 'Có bản mới. Bản chạy ngay (portable) không tự cài được – hãy tải bản mới về.',
+  'available-portable': 'Có bản mới. Bản chạy ngay (portable) không tự cài được, hãy tải bản mới về.',
   error: '',
 };
 function renderUpdate(st) {

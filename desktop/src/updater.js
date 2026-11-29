@@ -80,7 +80,7 @@ autoUpdater.on('update-downloaded', async (info) => {
     type: 'info',
     title: 'Cập nhật ManyZ',
     message: `Đã tải xong ManyZ ${info.version}`,
-    detail: `${state.notes ? state.notes.slice(0, 800) + '\n\n' : ''}Khởi động lại để cập nhật ngay, hoặc để sau – bản mới sẽ tự cài khi bạn tắt ManyZ.\nTài khoản Zalo, kịch bản và cài đặt được giữ nguyên.`,
+    detail: `${state.notes ? state.notes.slice(0, 800) + '\n\n' : ''}Khởi động lại để cập nhật ngay, hoặc để sau, bản mới sẽ tự cài khi bạn tắt ManyZ.\nTài khoản Zalo, kịch bản và cài đặt được giữ nguyên.`,
     buttons: ['Khởi động lại & cập nhật', 'Để sau'],
     defaultId: 0,
     cancelId: 1,

@@ -451,7 +451,7 @@ function openSettings(tab) {
     height: 740,
     minWidth: 760,
     minHeight: 520,
-    title: 'Cài đặt AI – ManyZ',
+    title: 'Cài đặt ManyZ',
     parent: win,
     backgroundColor: BG[store.load().theme] || BG.light,
     icon: APP_ICON,

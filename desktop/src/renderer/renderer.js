@@ -87,8 +87,8 @@ function render() {
   const ai = $('#aiToggle');
   ai.classList.toggle('on', !!state.aiEnabled);
   ai.title = state.aiEnabled
-    ? 'Trả lời tự động: đang bật — bấm để tạm dừng ở mọi tài khoản'
-    : 'Trả lời tự động: đang tạm dừng — bấm để bật lại';
+    ? 'Trả lời tự động đang bật. Bấm để tạm dừng ở mọi tài khoản'
+    : 'Trả lời tự động đang tạm dừng. Bấm để bật lại';
 }
 
 function askName({ title, label, value, ok }) {

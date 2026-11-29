@@ -30,13 +30,13 @@
   }
 
   function duration(ms) {
-    if (ms === null || ms === undefined) return '—';
+    if (ms === null || ms === undefined) return 'Chưa có';
     const s = Math.round(ms / 1000);
     if (s < 60) return `${s} giây`;
     const m = Math.floor(s / 60);
     return s % 60 ? `${m} phút ${s % 60} giây` : `${m} phút`;
   }
-  const percent = (r) => (r === null || r === undefined ? '—' : `${Math.round(r * 100)}%`);
+  const percent = (r) => (r === null || r === undefined ? 'Chưa có' : `${Math.round(r * 100)}%`);
 
   /** Mũi tên tăng/giảm so với kỳ trước. lowerIsBetter: thời gian phản hồi. */
   function delta(el, cur, prev, { lowerIsBetter = false, ratio = false } = {}) {
@@ -123,10 +123,10 @@
       unit: 'Tin nhắn',
       height: 200,
       labelEvery: 3,
-      data: data.hours.map((h) => ({ label: `${h.hour}h`, tip: `${h.hour}:00 – ${h.hour}:59`, value: h.count })),
+      data: data.hours.map((h) => ({ label: `${h.hour}h`, tip: `${h.hour}:00 đến ${h.hour}:59`, value: h.count })),
     });
     const peak = data.hours.reduce((a, b) => (b.count > a.count ? b : a), data.hours[0]);
-    $('#peakText').textContent = peak.count ? `Cao điểm: ${peak.hour}h – ${peak.hour + 1}h` : '';
+    $('#peakText').textContent = peak.count ? `Cao điểm: ${peak.hour}h-${peak.hour + 1}h` : '';
 
     // Theo tài khoản
     C.hbars($('#cAccounts'), {
@@ -141,7 +141,7 @@
 
     // Chủ đề
     $('#kBuy').textContent = C.fmt(data.intents.buy);
-    $('#kComplain').textContent = data.topicTotal ? `${Math.round((data.intents.complaints / data.topicTotal) * 100)}%` : '—';
+    $('#kComplain').textContent = data.topicTotal ? `${Math.round((data.intents.complaints / data.topicTotal) * 100)}%` : 'Chưa có';
     C.hbars($('#cTopics'), {
       color: color('--c-primary'),
       unit: 'Lượt hỏi',
@@ -154,7 +154,7 @@
           .map(
             (c) => `<tr><td><b class="strong">${esc(c.contact)}</b></td><td>${esc(c.account)}</td><td>${C.fmt(c.count)}</td>
               <td class="time">${esc(new Date(c.last).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }))}</td>
-              <td>${esc(c.topic || '—')}</td></tr>`,
+              <td>${esc(c.topic || '')}</td></tr>`,
           )
           .join('')
       : '<tr><td colspan="5" class="empty">Chưa có dữ liệu.</td></tr>';

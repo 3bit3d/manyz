@@ -1,4 +1,4 @@
-# Kịch bản mẫu – Shop thời trang nữ "Mây Store"
+# Kịch bản mẫu: Shop thời trang nữ "Mây Store"
 
 > Đây là kịch bản MẪU cho một shop giả định. Hãy sửa lại thông tin cho đúng với shop của bạn,
 > hoặc tải kịch bản của bạn lên trong Cài đặt AI → Kịch bản.
