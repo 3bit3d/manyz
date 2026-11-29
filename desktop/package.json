@@ -1,13 +1,13 @@
 {
   "name": "manyz-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "ManyZ - Đăng nhập nhiều tài khoản Zalo trên máy tính",
   "main": "src/main.js",
   "author": "ManyZ",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/minhvudev/manyz.git"
+    "url": "https://github.com/3bit3d/manyz.git"
   },
   "scripts": {
     "start": "electron .",
@@ -42,7 +42,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "minhvudev",
+        "owner": "3bit3d",
         "repo": "manyz",
         "releaseType": "release"
       }

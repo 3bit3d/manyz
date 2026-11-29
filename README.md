@@ -9,7 +9,7 @@
 
 Dành cho người bán hàng online, chăm sóc khách hàng và bất kỳ ai cần dùng nhiều Zalo cùng lúc trên máy tính.
 
-<a href="https://github.com/minhvudev/manyz/releases/latest"><img src="https://img.shields.io/github/v/release/minhvudev/manyz?label=T%E1%BA%A3i%20v%E1%BB%81&style=for-the-badge&color=0B0B6B" alt="Tải về"></a>
+<a href="https://github.com/3bit3d/manyz/releases/latest"><img src="https://img.shields.io/github/v/release/3bit3d/manyz?label=T%E1%BA%A3i%20v%E1%BB%81&style=for-the-badge&color=0B0B6B" alt="Tải về"></a>
 &nbsp;
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-41E2AC?style=for-the-badge" alt="Windows 10, 11">
 
@@ -112,7 +112,7 @@ ManyZ tự tải bản mới ở chế độ nền. Khi xong chỉ cần khởi 
 
 ## Cài đặt
 
-1. Tải file **ManyZ-Setup** ở trang [Tải về](https://github.com/minhvudev/manyz/releases/latest).
+1. Tải file **ManyZ-Setup** ở trang [Tải về](https://github.com/3bit3d/manyz/releases/latest).
 2. Mở file để cài. Nếu Windows hiện thông báo bảo vệ, bấm **More info** rồi **Run anyway**.
 3. Mở ManyZ, bấm **+** để thêm tài khoản, rồi quét mã QR bằng Zalo trên điện thoại.
 

@@ -81,7 +81,7 @@ Bản cài đặt tự kiểm tra bản mới trên GitHub khi mở và mỗi 4 
 **Cài đặt → Cập nhật**. Repo phải để **công khai (Public)** để máy người dùng tải được bản cập nhật.
 
 **Chuẩn bị (một lần):**
-1. Repo: [github.com/minhvudev/manyz](https://github.com/minhvudev/manyz) (đã điền sẵn trong `desktop/package.json`, mục `build.publish`).
+1. Repo: [github.com/3bit3d/manyz](https://github.com/3bit3d/manyz) (đã điền sẵn trong `desktop/package.json`, mục `build.publish`).
 2. Tạo token: GitHub → *Settings → Developer settings → Personal access tokens → Fine-grained tokens* →
    chọn repo `ManyZ`, quyền **Contents: Read and write**. Không đưa token vào mã nguồn.
 
