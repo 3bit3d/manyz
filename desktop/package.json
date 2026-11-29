@@ -1,0 +1,58 @@
+{
+  "name": "manyz-desktop",
+  "version": "1.0.0",
+  "description": "ManyZ - Đăng nhập nhiều tài khoản Zalo trên máy tính",
+  "main": "src/main.js",
+  "author": "ManyZ",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minhvudev/manyz.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never",
+    "release": "electron-builder --win --publish always"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.manyz.desktop",
+    "productName": "ManyZ",
+    "files": [
+      "src/**/*"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "ManyZ-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "ManyZ-Portable-${version}.${ext}"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "minhvudev",
+        "repo": "manyz",
+        "releaseType": "release"
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "electron-updater": "^6.8.11"
+  }
+}

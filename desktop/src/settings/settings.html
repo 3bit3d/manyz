@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+  <title>Cài đặt – ManyZ</title>
+  <link rel="stylesheet" href="../theme.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M2 13h6v8H2v-8zm7-10h6v18H9V3zm7 5h6v13h-6V8zM4 15v4h2v-4H4zm7-10v14h2V5h-2zm7 5v9h2v-9h-2z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M3 19h18v2H3v-2zm10-5.828L19.071 7.1l1.414 1.414L12 17 3.515 8.515 4.929 7.1 11 13.17V2h2v11.172z"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M13 7.828V20h-2V7.828l-5.364 5.364-1.414-1.414L12 4l7.778 7.778-1.414 1.414L13 7.828z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M13 16.172l5.364-5.364 1.414 1.414L12 20l-7.778-7.778 1.414-1.414L11 16.172V4h2v12.172z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M13 18v2h4v2H7v-2h4v-2H8a1 1 0 01-1-1V7h2V2h2v5h2V2h2v5h2v10a1 1 0 01-1 1h-3zm-4-2h6V9H9v7z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 14v2a6 6 0 00-6 6H4a8 8 0 018-8zm0-1c-3.315 0-6-2.685-6-6s2.685-6 6-6 6 2.685 6 6-2.685 6-6 6zm0-2c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm9 6h1v5h-8v-5h1v-1a3 3 0 016 0v1zm-2 0v-1a1 1 0 00-2 0v1h2z"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M20 22H4a1 1 0 01-1-1V3a1 1 0 011-1h16a1 1 0 011 1v18a1 1 0 01-1 1zm-1-2V4H5v16h14zM7 6h4v4H7V6zm0 6h10v2H7v-2zm0 4h10v2H7v-2zm6-9h4v2h-4V7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M3.783 2.826L12 1l8.217 1.826a1 1 0 01.783.976v9.987a6 6 0 01-2.672 4.992L12 23l-6.328-4.219A6 6 0 013 13.79V3.802a1 1 0 01.783-.976zM5 4.604v9.185a4 4 0 001.781 3.328L12 20.597l5.219-3.48A4 4 0 0019 13.79V4.604L12 3.05 5 4.604zM11 10V7h2v3h3v2h-3v3h-2v-3H8v-2h3z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 4h13v2H8V4zM4.5 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 7a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.9a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM8 11h13v2H8v-2zm0 7h13v2H8v-2z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M3 19h18v2H3v-2zM13 5.828V17h-2V5.828L4.929 11.9l-1.414-1.414L12 2l8.485 8.485-1.414 1.414L13 5.83z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M12.414 5H21a1 1 0 011 1v14a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1h7.414l2 2zM4 5v14h16V7h-8.414l-2-2H4z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 18.26l-7.053 3.948 1.575-7.928L.587 8.792l8.027-.952L12 .5l3.386 7.34 8.027.952-5.935 5.488 1.575 7.928z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M17 6h5v2h-2v13a1 1 0 01-1 1H5a1 1 0 01-1-1V8H2V6h5V3a1 1 0 011-1h8a1 1 0 011 1v3zm1 2H6v12h12V8zM9 4v2h6V4H9z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M1.946 9.315c-.522-.174-.527-.455.01-.634L21.044 2.32c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M5.463 4.433A9.961 9.961 0 0112 2c5.523 0 10 4.477 10 10 0 2.136-.67 4.116-1.81 5.74L17 12h3A8 8 0 006.46 6.228l-.997-1.795zm13.074 15.134A9.961 9.961 0 0112 22C6.477 22 2 17.523 2 12c0-2.136.67-4.116 1.81-5.74L7 12H4a8 8 0 0013.54 5.772l.997 1.795z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12.866 3l9.526 16.5a1 1 0 01-.866 1.5H2.474a1 1 0 01-.866-1.5L11.134 3a1 1 0 011.732 0zm-8.66 16h15.588L12 5.5 4.206 19zM11 16h2v2h-2v-2zm0-7h2v5h-2V9z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zM11 7h2v2h-2V7zm0 4h2v6h-2v-6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M10 15.172l9.192-9.193 1.415 1.414L10 18l-6.364-6.364 1.414-1.414z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M18.364 15.536L16.95 14.12l1.414-1.414a5 5 0 10-7.071-7.071L9.879 7.05 8.464 5.636 9.88 4.222a7 7 0 019.9 9.9l-1.415 1.414zm-2.828 2.828l-1.415 1.414a7 7 0 01-9.9-9.9l1.415-1.414L7.05 9.88l-1.414 1.414a5 5 0 107.071 7.071l1.414-1.414 1.415 1.414zm-.708-10.607l1.415 1.415-7.071 7.07-1.415-1.414 7.071-7.07z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 6v2H5v11h11v-5h2v6a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1h6zm11-3v8h-2V6.413l-7.793 7.794-1.414-1.414L17.585 5H13V3h8z"/></symbol>
+  </svg>
+
+  <aside class="side">
+    <div class="side-brand"><img class="logo-light" src="../assets/logo.svg" alt="ManyZ" /><img class="logo-dark" src="../assets/logo-white.svg" alt="ManyZ" /></div>
+    <div class="side-label">Báo cáo</div>
+    <nav>
+      <button data-tab="stats"><svg><use href="#i-chart"/></svg>Thống kê</button>
+    </nav>
+    <div class="side-label">Trả lời tự động</div>
+    <nav>
+      <button data-tab="ai" class="active"><svg><use href="#i-plug"/></svg>Kết nối AI</button>
+      <button data-tab="accounts"><svg><use href="#i-user"/></svg>Tài khoản</button>
+      <button data-tab="scripts"><svg><use href="#i-file"/></svg>Kịch bản</button>
+      <button data-tab="safety"><svg><use href="#i-shield"/></svg>Giới hạn & an toàn</button>
+      <button data-tab="log"><svg><use href="#i-list"/></svg>Nhật ký</button>
+    </nav>
+    <div class="side-label">Ứng dụng</div>
+    <nav>
+      <button data-tab="update"><svg><use href="#i-download"/></svg>Cập nhật<span id="updDot" class="nav-dot" hidden></span></button>
+    </nav>
+    <label class="master">
+      <span class="switch"><input type="checkbox" id="enabled" /><i></i></span>
+      <span><b>Trả lời tự động</b><small id="enabledText">Đang bật</small></span>
+    </label>
+  </aside>
+
+  <main>
+    <!-- ================= THỐNG KÊ ================= -->
+    <section id="tab-stats" class="tab stats">
+      <div class="page-head row">
+        <div>
+          <h1>Thống kê</h1>
+          <p id="rangeText">Tin nhắn khách gửi đến và cách ManyZ xử lý.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="seg-ctl" id="rangeCtl">
+          <button data-range="today">Hôm nay</button>
+          <button data-range="7" class="on">7 ngày</button>
+          <button data-range="30">30 ngày</button>
+          <button data-range="custom">Tuỳ chọn</button>
+        </div>
+        <div id="customRange" class="custom-range" hidden>
+          <input type="date" id="fromDate" /><span>–</span><input type="date" id="toDate" />
+        </div>
+        <select id="accFilter"></select>
+        <div class="grow"></div>
+        <button id="exportCsv" class="btn btn-light"><svg><use href="#i-download"/></svg>Xuất Excel</button>
+      </div>
+
+      <div id="statsEmpty" class="card empty-card" hidden>
+        <svg><use href="#i-chart"/></svg>
+        <h3>Chưa có dữ liệu trong khoảng thời gian này</h3>
+        <p>ManyZ ghi nhận tin nhắn khách gửi đến khi ứng dụng đang mở và Zalo Web đã bật thông báo tin nhắn.</p>
+      </div>
+
+      <div id="statsBody">
+        <div class="kpis">
+          <div class="kpi"><span>Tin nhắn nhận được</span><b id="kMsgs">0</b><small id="dMsgs"></small></div>
+          <div class="kpi"><span>Khách hàng</span><b id="kCust">0</b><small id="dCust"></small></div>
+          <div class="kpi"><span>AI tự xử lý</span><b id="kAuto">—</b><small id="dAuto"></small></div>
+          <div class="kpi"><span>Phản hồi trung bình</span><b id="kResp">—</b><small id="dResp"></small></div>
+        </div>
+
+        <div class="grid-2 cards-row">
+          <div class="card">
+            <div class="card-head"><h3>Kết quả xử lý</h3></div>
+            <div class="card-body donut-wrap">
+              <div id="cOutcome"></div>
+              <ul id="lOutcome" class="viz-legend"></ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Khách có nhắn tiếp sau khi được trả lời?</h3></div>
+            <div class="card-body">
+              <div id="cFollow"></div>
+              <ul id="lFollow" class="viz-legend inline"></ul>
+              <p class="hint">Tính trong 24 giờ sau mỗi câu trả lời. "Đang chờ" là câu trả lời chưa đủ 24 giờ.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="dailyCard">
+          <div class="card-head"><h3>Tin nhắn theo ngày</h3></div>
+          <div class="card-body"><div id="cDaily" class="chart"></div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Tin nhắn theo giờ trong ngày</h3><span id="peakText" class="sub"></span></div>
+          <div class="card-body"><div id="cHourly" class="chart"></div></div>
+        </div>
+
+        <div class="grid-2 cards-row">
+          <div class="card">
+            <div class="card-head"><h3>Theo tài khoản Zalo</h3></div>
+            <div class="card-body">
+              <div id="cAccounts" class="viz-hbars"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Khách hỏi về chủ đề gì</h3></div>
+            <div class="card-body">
+              <div class="mini-kpis">
+                <div><span>Muốn mua / chốt đơn</span><b id="kBuy">0</b></div>
+                <div><span>Tỉ lệ khiếu nại</span><b id="kComplain">0%</b></div>
+              </div>
+              <div id="cTopics" class="viz-hbars"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Khách nhắn nhiều nhất</h3></div>
+          <table class="table">
+            <thead><tr><th>Khách hàng</th><th>Tài khoản</th><th style="width:110px">Số tin</th><th style="width:170px">Nhắn gần nhất</th><th>Hay hỏi về</th></tr></thead>
+            <tbody id="tCustomers"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Câu hỏi AI chưa xử lý được</h3><span class="sub">Gợi ý những gì cần bổ sung vào kịch bản</span></div>
+          <table class="table">
+            <thead><tr><th>Lý do</th><th style="width:90px">Số lần</th><th>Ví dụ gần nhất</th></tr></thead>
+            <tbody id="tUnanswered"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KẾT NỐI ================= -->
+    <section id="tab-ai" class="tab">
+      <div class="page-head">
+        <h1>Kết nối AI</h1>
+        <p>Chọn dịch vụ AI dùng để soạn câu trả lời. Gemini miễn phí là lựa chọn mặc định.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Nhà cung cấp</h3></div>
+        <div class="card-body"><div id="providerGrid" class="provider-grid"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3 id="provTitle">Cấu hình</h3>
+          <span id="keyBadge" class="badge badge-muted">Chưa kết nối</span>
+          <div class="grow"></div>
+          <a id="keyLink" class="btn btn-sm btn-light" href="#" target="_blank">Lấy API key <svg><use href="#i-external"/></svg></a>
+        </div>
+        <div class="card-body stack">
+          <p id="provNote" class="muted-text"></p>
+          <div id="baseUrlRow" hidden>
+            <label class="form-label" for="baseUrl">Địa chỉ API (Base URL)</label>
+            <input id="baseUrl" placeholder="https://…/v1" />
+            <div id="presetChips" class="chips"></div>
+          </div>
+          <div>
+            <label class="form-label" for="apiKey">API key</label>
+            <div class="input-group">
+              <input id="apiKey" type="password" autocomplete="off" />
+              <button id="saveKey" class="btn btn-primary">Lưu & kiểm tra</button>
+            </div>
+            <small class="hint">Key được mã hoá và chỉ lưu trên máy tính này.</small>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label class="form-label" for="model">Model</label>
+              <div class="input-group">
+                <input id="model" list="modelList" />
+                <datalist id="modelList"></datalist>
+                <button id="loadModels" class="btn btn-light">Tải danh sách</button>
+              </div>
+              <small id="modelHint" class="hint"></small>
+            </div>
+            <div id="tempBox">
+              <label class="form-label" for="temperature">Mức linh hoạt <span id="tempVal" class="val"></span></label>
+              <input id="temperature" type="range" min="0" max="1" step="0.1" />
+              <div class="range-legend"><span>Bám sát kịch bản</span><span>Linh hoạt</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="freeNotice" class="alert alert-warning"><svg><use href="#i-alert"/></svg>
+        <div>Ở gói miễn phí, Google có thể dùng nội dung gửi lên để cải thiện dịch vụ. Không đưa mật khẩu, số tài khoản ngân hàng hay thông tin nhạy cảm vào kịch bản.</div>
+      </div>
+      <div id="paidNotice" class="alert alert-info" hidden><svg><use href="#i-info"/></svg>
+        <div>Dịch vụ trả phí tính tiền theo lượng chữ gửi và nhận. Kịch bản càng dài thì mỗi lần trả lời càng tốn hơn. Hãy đặt hạn mức chi tiêu ở trang quản lý của nhà cung cấp.</div>
+      </div>
+    </section>
+
+    <!-- ================= TÀI KHOẢN ================= -->
+    <section id="tab-accounts" class="tab">
+      <div class="page-head">
+        <h1>Tài khoản</h1>
+        <p>Chọn chế độ trả lời và kịch bản cho từng tài khoản Zalo.</p>
+      </div>
+      <div class="card">
+        <table class="table">
+          <thead><tr><th>Tài khoản</th><th style="width:230px">Chế độ</th><th style="width:300px">Kịch bản</th></tr></thead>
+          <tbody id="accRows"></tbody>
+        </table>
+      </div>
+      <div class="mode-help">
+        <div><span class="badge badge-warning">Gợi ý</span><p>Soạn sẵn câu trả lời vào ô chat. Bạn đọc lại rồi tự nhấn Enter để gửi.</p></div>
+        <div><span class="badge badge-success">Tự động</span><p>Tự gửi câu trả lời. Nên dùng chế độ Gợi ý vài ngày trước khi bật.</p></div>
+      </div>
+      <div class="alert alert-info"><svg><use href="#i-info"/></svg>
+        <div>Trong Zalo Web của mỗi tài khoản, hãy bật <b>thông báo tin nhắn trên máy tính</b>. ManyZ nhận tin mới thông qua các thông báo này.</div>
+      </div>
+      <div class="alert alert-warning"><svg><use href="#i-alert"/></svg>
+        <div>Tự động trả lời trên tài khoản Zalo cá nhân có thể vi phạm điều khoản của Zalo và dẫn tới khoá tài khoản. Hãy thử trên tài khoản phụ trước.</div>
+      </div>
+    </section>
+
+    <!-- ================= KỊCH BẢN ================= -->
+    <section id="tab-scripts" class="tab tab-fill">
+      <div class="page-head row">
+        <div>
+          <h1>Kịch bản</h1>
+          <p>Thông tin cửa hàng và cách trả lời. Viết bằng văn bản thường hoặc Markdown.</p>
+        </div>
+        <div class="grow"></div>
+        <button id="newScript" class="btn btn-light"><svg><use href="#i-plus"/></svg>Tạo mới</button>
+        <button id="linkScript" class="btn btn-light"><svg><use href="#i-link"/></svg>Từ Google Docs/Sheets</button>
+        <button id="importScript" class="btn btn-primary"><svg><use href="#i-upload"/></svg>Tải lên</button>
+      </div>
+
+      <div class="scripts">
+        <div class="card script-list">
+          <ul id="scriptList"></ul>
+          <button id="openFolder" class="btn btn-link folder"><svg><use href="#i-folder"/></svg>Mở thư mục kịch bản</button>
+        </div>
+
+        <div class="card editor">
+          <div id="scriptEmpty" class="script-empty" hidden>
+            <svg><use href="#i-file"/></svg>
+            <h3>Chưa có kịch bản nào</h3>
+            <p>Kịch bản là thông tin cửa hàng (sản phẩm, giá, giao hàng, đổi trả…) và cách xưng hô để AI dựa vào khi trả lời khách.</p>
+            <div class="row wrap center">
+              <button id="restoreSample" class="btn btn-primary">Dùng kịch bản mẫu</button>
+              <button id="emptyNew" class="btn btn-light"><svg><use href="#i-plus"/></svg>Tạo mới</button>
+              <button id="emptyUpload" class="btn btn-light"><svg><use href="#i-upload"/></svg>Tải lên</button>
+              <button id="emptyLink" class="btn btn-light"><svg><use href="#i-link"/></svg>Từ Google Docs/Sheets</button>
+            </div>
+          </div>
+          <div class="card-head" id="editorHead">
+            <h3 id="scriptTitle">—</h3>
+            <span id="saveState" class="save-state"></span>
+            <div class="grow"></div>
+            <button id="setDefault" class="btn btn-sm btn-light"><svg><use href="#i-star"/></svg>Đặt mặc định</button>
+            <button id="deleteScript" class="btn btn-sm btn-danger-soft" title="Xoá kịch bản"><svg><use href="#i-trash"/></svg></button>
+            <button id="saveScript" class="btn btn-sm btn-primary">Lưu</button>
+          </div>
+          <div id="linkBar" class="link-bar" hidden>
+            <svg><use href="#i-link"/></svg>
+            <div class="grow"><b id="linkSource"></b><small id="linkMeta"></small></div>
+            <button id="openLink" class="btn btn-sm btn-light">Mở tài liệu <svg><use href="#i-external"/></svg></button>
+            <button id="refreshLink" class="btn btn-sm btn-soft"><svg><use href="#i-refresh"/></svg>Tải lại</button>
+          </div>
+          <textarea id="scriptBody" spellcheck="false"></textarea>
+        </div>
+
+        <div class="card chat">
+          <div class="card-head">
+            <div>
+              <h3>Chat thử</h3>
+              <small class="hint" style="margin:0">Không gửi lên Zalo</small>
+            </div>
+            <div class="grow"></div>
+            <select id="testScript" class="test-script" title="Kịch bản dùng để chat thử"></select>
+            <button id="testReset" class="icon-btn" title="Bắt đầu lại"><svg><use href="#i-refresh"/></svg></button>
+          </div>
+          <div id="testChat"></div>
+          <div class="chat-input">
+            <input id="testInput" placeholder="Nhập tin nhắn như một khách hàng…" />
+            <button id="testSend" class="btn btn-primary send" title="Gửi"><svg><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AN TOÀN ================= -->
+    <section id="tab-safety" class="tab">
+      <div class="page-head">
+        <h1>Giới hạn & an toàn</h1>
+        <p>Giữ nhịp trả lời giống người thật và tránh gửi quá nhiều tin.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Nhịp trả lời</h3></div>
+        <div class="card-body grid-3">
+          <div><label class="form-label" for="minDelaySec">Chờ tối thiểu</label><div class="unit"><input id="minDelaySec" type="number" min="1" max="600" /><span>giây</span></div></div>
+          <div><label class="form-label" for="maxDelaySec">Chờ tối đa</label><div class="unit"><input id="maxDelaySec" type="number" min="1" max="600" /><span>giây</span></div></div>
+          <div><label class="form-label" for="typingCharsPerSec">Tốc độ gõ</label><div class="unit"><input id="typingCharsPerSec" type="number" min="3" max="60" /><span>ký tự/giây</span></div></div>
+        </div>
+        <div class="card-foot hint">Khi khách nhắn nhiều tin liên tiếp, ManyZ đợi khách ngừng nhắn rồi trả lời gộp một lần.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Giới hạn</h3></div>
+        <div class="card-body grid-3">
+          <div><label class="form-label" for="maxRepliesPerHour">Mỗi tài khoản</label><div class="unit"><input id="maxRepliesPerHour" type="number" min="1" max="500" /><span>tin/giờ</span></div></div>
+          <div><label class="form-label" for="maxRepliesPerContactPerHour">Mỗi khách hàng</label><div class="unit"><input id="maxRepliesPerContactPerHour" type="number" min="1" max="100" /><span>tin/giờ</span></div></div>
+          <div><label class="form-label" for="historyTurns">Ngữ cảnh gửi kèm</label><div class="unit"><input id="historyTurns" type="number" min="2" max="40" /><span>tin gần nhất</span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h3>Hành vi</h3></div>
+        <div class="card-body stack">
+          <label class="check"><span class="switch"><input type="checkbox" id="requireScript" /><i></i></span>
+            <span><b>Chỉ trả lời khi tài khoản có kịch bản</b><small>Tài khoản chưa chọn kịch bản (hoặc kịch bản trống) thì AI không trả lời, tin để nguyên cho bạn.</small></span></label>
+          <label class="check"><span class="switch"><input type="checkbox" id="strictScript" /><i></i></span>
+            <span><b>Chỉ trả lời đúng nội dung trong kịch bản</b><small>Câu hỏi kịch bản không có thông tin thì AI không tự trả lời mà chuyển cho bạn. Vẫn được chào hỏi ngắn.</small></span></label>
+          <label class="check"><span class="switch"><input type="checkbox" id="pauseWhenViewing" /><i></i></span>
+            <span><b>Nhường tôi trả lời khi tôi đang mở tài khoản</b><small>Không tự xử lý tin ở tài khoản đang hiển thị trên màn hình.</small></span></label>
+          <label class="check"><span class="switch"><input type="checkbox" id="replyInGroups" /><i></i></span>
+            <span><b>Trả lời cả tin nhắn trong nhóm</b><small>Không khuyến khích. Mặc định chỉ trả lời chat riêng.</small></span></label>
+          <label class="check"><span class="switch"><input type="checkbox" id="sendHandoffMessage" /><i></i></span>
+            <span><b>Gửi câu chờ khi cần người xử lý</b><small>Áp dụng cho câu hỏi ngoài kịch bản, phàn nàn, chốt đơn.</small></span></label>
+          <div>
+            <label class="form-label" for="handoffMessage">Câu chờ mặc định</label>
+            <input id="handoffMessage" />
+          </div>
+        </div>
+        <div class="card-foot row">
+          <span id="safetySaved" class="save-state"></span>
+          <div class="grow"></div>
+          <button id="saveSafety" class="btn btn-primary">Lưu thay đổi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CẬP NHẬT ================= -->
+    <section id="tab-update" class="tab">
+      <div class="page-head">
+        <h1>Cập nhật</h1>
+        <p>ManyZ tự kiểm tra bản mới trên GitHub, tải ngầm và cài khi bạn khởi động lại.</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <img class="upd-logo" src="../assets/icon.png" alt="" />
+          <div>
+            <h3>ManyZ <span id="updVersion"></span></h3>
+            <small id="updStatus" class="hint" style="margin:0"></small>
+          </div>
+          <div class="grow"></div>
+          <button id="updCheck" class="btn btn-light"><svg><use href="#i-refresh"/></svg>Kiểm tra cập nhật</button>
+          <button id="updInstall" class="btn btn-primary" hidden>Khởi động lại &amp; cập nhật</button>
+          <button id="updOpen" class="btn btn-primary" hidden>Tải bản mới</button>
+        </div>
+        <div id="updProgressBox" class="card-body" hidden>
+          <div class="upd-bar"><i id="updBar"></i></div>
+          <small id="updProgressText" class="hint"></small>
+        </div>
+        <div id="updNotesBox" class="card-body" hidden>
+          <label class="form-label">Có gì mới trong bản <span id="updNewVersion"></span></label>
+          <pre id="updNotes" class="upd-notes"></pre>
+        </div>
+        <div class="card-foot">
+          <label class="check"><span class="switch"><input type="checkbox" id="autoUpdate" /><i></i></span>
+            <span><b>Tự động kiểm tra và tải bản cập nhật</b><small>Kiểm tra khi mở ManyZ và mỗi 4 giờ. Tài khoản Zalo, kịch bản và cài đặt luôn được giữ nguyên khi cập nhật.</small></span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NHẬT KÝ ================= -->
+    <section id="tab-log" class="tab">
+      <div class="page-head row">
+        <div>
+          <h1>Nhật ký</h1>
+          <p>Các tin nhắn đã được xử lý gần đây.</p>
+        </div>
+        <div class="grow"></div>
+        <button id="refreshLog" class="btn btn-light"><svg><use href="#i-refresh"/></svg>Làm mới</button>
+        <button id="clearLog" class="btn btn-danger-soft"><svg><use href="#i-trash"/></svg>Xoá</button>
+      </div>
+      <div class="card">
+        <table class="table log">
+          <thead><tr><th style="width:110px">Thời gian</th><th>Khách hàng</th><th>Tin nhắn</th><th>Đã trả lời</th><th style="width:150px">Trạng thái</th></tr></thead>
+          <tbody id="logRows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="linkDialog">
+    <form method="dialog">
+      <header>
+        <h2>Kịch bản từ Google Docs / Sheets</h2>
+        <button type="button" class="icon-btn" aria-label="Đóng" data-close><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="body stack">
+        <div>
+          <label class="form-label" for="linkUrl">Link tài liệu</label>
+          <input id="linkUrl" placeholder="https://docs.google.com/document/d/…" autocomplete="off" />
+          <small class="hint">Trong Google Docs/Sheets: <b>Chia sẻ</b> → <b>Bất kỳ ai có đường liên kết</b> → <b>Người xem</b>, rồi sao chép link. Với Sheets, ManyZ đọc trang tính đang mở trong link.</small>
+        </div>
+        <div>
+          <label class="form-label" for="linkTitle">Tên kịch bản</label>
+          <input id="linkTitle" placeholder="Ví dụ: Bảng giá tháng 12" autocomplete="off" />
+        </div>
+        <small id="linkError" class="form-error"></small>
+      </div>
+      <footer>
+        <button type="button" class="btn btn-light" data-close>Huỷ</button>
+        <button id="linkSave" value="ok" class="btn btn-primary">Thêm kịch bản</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast"><svg class="ok"><use href="#i-check"/></svg><svg class="err"><use href="#i-alert"/></svg><span></span></div>
+  <script src="charts.js"></script>
+  <script src="settings.js"></script>
+  <script src="stats-page.js"></script>
+</body>
+</html>
