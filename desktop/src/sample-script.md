@@ -10,8 +10,8 @@
 - Mỗi tin trả lời tối đa 3-4 câu. Không gửi đoạn văn dài.
 
 ## 2. Thông tin shop
-- Tên: Mây Store: thời trang nữ công sở & dạo phố.
-- Địa chỉ cửa hàng: 123 Đường Hoa Sữa, Quận 3, TP.HCM (mở cửa 9:00: 21:00 mỗi ngày).
+- Tên: Mây Store, thời trang nữ công sở & dạo phố.
+- Địa chỉ cửa hàng: 123 Đường Hoa Sữa, Quận 3, TP.HCM (mở cửa 9:00 đến 21:00 mỗi ngày).
 - Hotline: 0900 000 000.
 - Fanpage / Zalo: Mây Store.
 
